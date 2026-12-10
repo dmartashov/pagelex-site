@@ -74,7 +74,7 @@ T = {
             ("How much does it cost?", "PageLex is a subscription with a free trial. Prices will be in the App Store at launch."),
             ("When can I try it?", "PageLex comes to the App Store in 2027. Want to try it earlier? Join the beta with the button at the top of this page, or follow us on Instagram, YouTube or TikTok to hear first."),
         ],
-        support="Support", follow="Follow",
+        support="Support", privacy="Privacy", terms="Terms", follow="Follow",
     ),
     "uk": dict(
         path="/uk/", name="Українська", short="UA",
@@ -118,7 +118,7 @@ T = {
             ("Скільки коштує?", "PageLex працює за підпискою з безкоштовним пробним періодом. Ціни будуть в App Store на старті."),
             ("Коли можна спробувати?", "PageLex з'явиться в App Store у 2027 році. Хочете спробувати раніше? Долучайтеся до бета-тесту кнопкою вгорі сторінки або стежте за нами в Instagram, YouTube чи TikTok, щоб дізнатися першими."),
         ],
-        support="Підтримка", follow="Ми в мережі",
+        support="Підтримка", privacy="Конфіденційність", terms="Умови", follow="Ми в мережі",
     ),
 }
 
@@ -184,7 +184,7 @@ T["es"] = dict(
         ("¿Cuánto cuesta?", "PageLex es una suscripción con prueba gratuita. Los precios estarán en el App Store en el lanzamiento."),
         ("¿Cuándo puedo probarla?", "PageLex llega al App Store en 2027. ¿Quieres probarla antes? Únete a la beta con el botón de arriba de esta página o síguenos en Instagram, YouTube o TikTok para enterarte primero."),
     ],
-    support="Soporte", follow="Síguenos",
+    support="Soporte", privacy="Privacidad", terms="Términos", follow="Síguenos",
 )
 
 T["de"] = dict(
@@ -229,7 +229,7 @@ T["de"] = dict(
         ("Was kostet es?", "PageLex ist ein Abo mit kostenlosem Testzeitraum. Die Preise stehen zum Start im App Store."),
         ("Wann kann ich es ausprobieren?", "PageLex kommt 2027 in den App Store. Du willst es früher testen? Nimm mit dem Button oben auf dieser Seite an der Beta teil oder folge uns auf Instagram, YouTube oder TikTok, um es als Erste zu erfahren."),
     ],
-    support="Support", follow="Folgen",
+    support="Support", privacy="Datenschutz", terms="Nutzungsbedingungen", follow="Folgen",
 )
 
 
@@ -384,6 +384,8 @@ def page(code):
   <div class="wrap">
     <ul>
       <li><a href="/support/">{esc(t["support"])}</a></li>
+      <li><a href="/privacy/">{esc(t["privacy"])}</a></li>
+      <li><a href="/terms/">{esc(t["terms"])}</a></li>
       <li><a href="mailto:support@pagelex.app">support@pagelex.app</a></li>
     </ul>
     <ul aria-label="{esc(t["follow"])}">
