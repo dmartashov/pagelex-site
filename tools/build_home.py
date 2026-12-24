@@ -8,6 +8,13 @@ Demo: each language has its own book page and English word (page, word, pos, glo
 Pick a word whose everyday meaning readers of that language know, used in another meaning in a
 public-domain book; it doesn't have to be the same word for every language.
 
+The drawn notifications, the page score and the card's part of speech use the app's own texts in each
+language (PageLex, Localizable.xcstrings): change them only when the app's texts change.
+
+Pictures: assets/logo*.png, assets/icon-*.png and favicon.ico come from the app's logo and icon,
+assets/og-<language>.png are the link previews (1200 × 630). Visits are counted by GoatCounter
+(assets/count.js, its script v2.7.0, unchanged, ISC license), only on these pages.
+
 Copy rule: describe what the reader feels and gets, not how the app works. Don't name
 algorithms, review modes, thresholds, word lists or AI models.
 """
@@ -17,6 +24,8 @@ from urllib.parse import quote
 
 ROOT = Path(sys.argv[1])
 SITE = "https://pagelex.app"
+COUNTER = "https://pagelex.goatcounter.com/count"
+OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "es": "es_ES", "de": "de_DE"}
 
 # Public domain: Lewis Carroll, "Alice's Adventures in Wonderland" (1865), chapter 1.
 ALICE_PAGE = (
@@ -40,18 +49,21 @@ T = {
         h1="Read paper books in English. Watch the words light up.",
         lead="Snap a page, and PageLex shows what you know, what you're learning and what's new, right on the page. One tap gives you the meaning the author meant, in your language.",
         launch="Coming to the App Store in 2027", note="iPhone · iOS 27",
-        beta_btn="Join the beta",
-        beta_note="Tap to email us at support@pagelex.app, and we'll write when the beta opens. No form, no account: just an email.",
+        beta_btn="Join the free beta", end_h="Try it with the book you're reading now",
+        beta_note="One tap opens an email to support@pagelex.app. We'll reply with an invitation to TestFlight, Apple's app for testing.",
         beta_body="Hi! I'd like to join the PageLex beta.\n\nMy iPhone model:\n",
         demo_label="Example: a book page with colored words and the card for the tapped word",
         page=ALICE_PAGE, word="bank", pos="noun", gloss="Here: the side of a river, not a place for money.",
         tr="orilla", tr_lang="Spanish",
         caption="Everyone knows “bank” as a place for money. Here Alice sits on the bank of a river, and PageLex knows the difference.",
+        notif=[("now", "12 words waiting, 4 from Alice in Wonderland"), ("yesterday", "8 words waiting, 3 from Sherlock Holmes")],
+        score_label="Page score", score_sub="You know 96% of this page",
+        og_alt="A book page in PageLex: new, learning and mastered words in blue, yellow and green",
         magic_h="Reading, with a little magic",
         magic=[
             ("Your page lights up", "Snap a page and watch it change: new words, words you're learning, words you've mastered. Everything else is already yours."),
-            ("The meaning the author meant", "Tap a word and get the translation that fits this very sentence, not a long dictionary list."),
-            ("Words that stay with you", "Every word you tap comes back at just the right moment, with the sentence from your book, until it's truly yours."),
+            ("The meaning the author meant", "Tap a word to see what it means in this very sentence, with a translation into your language."),
+            ("Words that stay with you", "Check the meaning that fits, and the word comes back at just the right moment, with the sentence from your book, until it's truly yours."),
         ],
         legend=[("new", "New"), ("learning", "Learning"), ("mastered", "Mastered"), ("", "Known: no color")],
         daily_h="A few minutes a day",
@@ -62,17 +74,17 @@ T = {
         priv_lead="Many apps send your photos to the cloud. PageLex doesn't.",
         priv=[
             ("No account", "No sign-up and no sign-in. Open the app and scan."),
-            ("No analytics", "Not in the app, not on this website, and no cookies."),
+            ("No analytics in the app", "The app doesn't tell us what you read or tap. This website counts visits, without cookies."),
             ("Works offline", "Read and review anywhere, even on a plane, once your language is downloaded."),
             ("Photos stay with you", "Page photos never leave your iPhone and are deleted after each scan."),
         ],
         faq_h="Questions",
         faq=[
-            ("Which iPhones?", "Any iPhone with iOS 27."),
-            ("Which languages?", "You read in English. Translations come in about 20 languages, including Ukrainian, Spanish and German. The app itself is in English."),
+            ("Which iPhones?", "Any iPhone with iOS 27. On an iPhone 15 Pro or newer with Apple Intelligence, PageLex also explains what the word means in your sentence; the iPhone and Siri have to be set to the same language, one that Apple Intelligence supports. On other iPhones you pick the meaning that fits from a list."),
+            ("Which languages?", "You read in English. Translations come in about 20 languages, including Ukrainian, Spanish and German. The app itself is in English, Ukrainian, Spanish and German."),
             ("Ebooks too?", "PageLex is made for paper books, but a screenshot of an ebook page works too."),
             ("How much does it cost?", "PageLex is a subscription with a free trial. Prices will be in the App Store at launch."),
-            ("When can I try it?", "PageLex comes to the App Store in 2027. Want to try it earlier? Join the beta with the button at the top of this page, or follow us on Instagram, YouTube or TikTok to hear first."),
+            ("When can I try it?", "PageLex comes to the App Store in 2027. Want to try it earlier? Join the free beta with the button at the top of this page, or follow us on Instagram, YouTube or TikTok to hear first."),
         ],
         support="Support", privacy="Privacy", terms="Terms", follow="Follow",
     ),
@@ -84,20 +96,23 @@ T = {
         h1="Читайте паперові книжки англійською. Слова засвітяться самі.",
         lead="Сфотографуйте сторінку, і PageLex покаже прямо на ній, що ви вже знаєте, що вчите і що бачите вперше. Один дотик дає значення, яке мав на увазі автор, вашою мовою.",
         launch="З'явиться в App Store у 2027 році", note="iPhone · iOS 27",
-        beta_btn="Долучитися до бета-тесту",
-        beta_note="Натисніть, щоб написати нам на support@pagelex.app, і ми відповімо, коли бета відкриється. Без форм і акаунтів: лише лист.",
+        beta_btn="Спробувати бету безкоштовно", end_h="Спробуйте з книжкою, яку читаєте зараз",
+        beta_note="Кнопка відкриє лист на support@pagelex.app. У відповідь ми надішлемо запрошення в TestFlight, застосунок Apple для тестування.",
         beta_body="Привіт! Хочу долучитися до бета-тесту PageLex.\n\nМодель мого iPhone:\n",
         demo_label="Приклад: сторінка книжки з кольоровими словами і картка слова, якого торкнулися",
-        page=ALICE_PAGE, word="bank", pos="noun", gloss="Here: the side of a river, not a place for money.",
+        page=ALICE_PAGE, word="bank", pos="іменник", gloss="Here: the side of a river, not a place for money.",
         tr="берег", tr_lang="українська",
         caption="Усі знають «bank» як банк. Але тут Аліса сидить на березі річки, і PageLex це розуміє.",
+        notif=[("зараз", "Чекають 12 слів, 4 з них з Alice in Wonderland"), ("вчора", "Чекають 8 слів, 3 з них з Sherlock Holmes")],
+        score_label="Оцінка сторінки", score_sub="Ви знаєте 96% цієї сторінки",
+        og_alt="Сторінка книжки в PageLex: нові слова сині, ті, що вивчаються, жовті, засвоєні зелені",
         magic_h="Читання з дрібкою магії",
         magic=[
             ("Сторінка оживає", "Сфотографуйте сторінку й подивіться, як вона змінюється: нові слова, слова, які ви вчите, і вже засвоєні. Усе інше ви вже знаєте."),
-            ("Значення, яке мав на увазі автор", "Торкніться слова й отримайте переклад саме для цього речення, а не довгий список зі словника."),
-            ("Слова, що залишаються з вами", "Кожне слово, якого ви торкнулися, повертається саме тоді, коли треба, разом із реченням з вашої книжки, доки не стане вашим."),
+            ("Значення, яке мав на увазі автор", "Торкніться слова й побачте, що воно означає саме в цьому реченні, з перекладом вашою мовою."),
+            ("Слова, що залишаються з вами", "Позначте значення, яке підходить, і слово повертатиметься саме тоді, коли треба, разом із реченням з вашої книжки, доки не стане вашим."),
         ],
-        legend=[("new", "Нове"), ("learning", "Вчу"), ("mastered", "Засвоєне"), ("", "Відоме: без кольору")],
+        legend=[("new", "Нове"), ("learning", "Вивчається"), ("mastered", "Засвоєне"), ("", "Відоме: без кольору")],
         daily_h="Кілька хвилин на день",
         daily_lead="PageLex нагадає, коли час повторити, щоб нові слова не вислизали. Короткі повторення, завжди з реченням, де ви зустріли слово.",
         progress_h="Прогрес видно на папері",
@@ -106,17 +121,17 @@ T = {
         priv_lead="Багато застосунків відправляють ваші фото в хмару. PageLex — ні.",
         priv=[
             ("Без акаунта", "Без реєстрації та входу. Відкрийте застосунок і скануйте."),
-            ("Без аналітики", "Ні в застосунку, ні на цьому сайті, і жодних cookies."),
+            ("Без аналітики в застосунку", "Застосунок не повідомляє нам, що ви читаєте й чого торкаєтеся. Цей сайт рахує відвідування, без cookies."),
             ("Працює офлайн", "Читайте й повторюйте будь-де, навіть у літаку, коли мову завантажено."),
             ("Фото залишаються з вами", "Фото сторінок ніколи не залишають ваш iPhone і видаляються після кожного сканування."),
         ],
         faq_h="Питання",
         faq=[
-            ("На яких iPhone працює?", "На будь-якому iPhone з iOS 27."),
-            ("Які мови?", "Ви читаєте англійською. Переклад є приблизно 20 мовами, серед них українська, іспанська й німецька. Сам застосунок англійською."),
+            ("На яких iPhone працює?", "На будь-якому iPhone з iOS 27. На iPhone 15 Pro і новіших з Apple Intelligence PageLex ще й пояснює, що слово означає у вашому реченні. Apple Intelligence поки не підтримує українську, тому для пояснень мовою iPhone і Siri має бути, наприклад, англійська; сам PageLex при цьому може бути українською. На інших iPhone ви вибираєте значення, яке підходить, зі списку."),
+            ("Які мови?", "Ви читаєте англійською. Переклад є приблизно 20 мовами, серед них українська, іспанська й німецька. Сам застосунок має чотири мови: українську, англійську, іспанську й німецьку."),
             ("А електронні книжки?", "PageLex створений для паперових книжок, але скриншот сторінки електронної книжки теж підійде."),
             ("Скільки коштує?", "PageLex працює за підпискою з безкоштовним пробним періодом. Ціни будуть в App Store на старті."),
-            ("Коли можна спробувати?", "PageLex з'явиться в App Store у 2027 році. Хочете спробувати раніше? Долучайтеся до бета-тесту кнопкою вгорі сторінки або стежте за нами в Instagram, YouTube чи TikTok, щоб дізнатися першими."),
+            ("Коли можна спробувати?", "PageLex з'явиться в App Store у 2027 році. Хочете спробувати раніше? Долучайтеся до безкоштовного бета-тесту кнопкою вгорі сторінки або стежте за нами в Instagram, YouTube чи TikTok, щоб дізнатися першими."),
         ],
         support="Підтримка", privacy="Конфіденційність", terms="Умови", follow="Ми в мережі",
     ),
@@ -145,23 +160,26 @@ def pp_page(tapped):
 T["es"] = dict(
     path="/es/", name="Español", short="ES",
     title="PageLex: lee libros en papel en inglés y mira cómo se iluminan las palabras",
-    desc="Haz una foto de una página de un libro en inglés y mira cómo se iluminan las palabras: las que conoces, las que estás aprendiendo y las nuevas. Toca una para ver el significado que quiso el autor. App para iPhone, llega en 2027.",
+    desc="Haz una foto de una página de un libro en inglés y mira cómo se iluminan las palabras: las que conoces, las que estás aprendiendo y las nuevas. Toca una para ver el significado que quiso darle el autor. App para iPhone, llega en 2027.",
     eyebrow="Para quien lee en inglés y aprende el idioma",
     h1="Lee libros en papel en inglés. Mira cómo se iluminan las palabras.",
-    lead="Haz una foto de la página y PageLex te muestra, sobre la misma página, lo que ya sabes, lo que estás aprendiendo y lo nuevo. Un toque te da el significado que quiso el autor, en tu idioma.",
+    lead="Haz una foto de la página y PageLex te muestra, sobre la misma página, lo que ya sabes, lo que estás aprendiendo y lo nuevo. Un toque te da el significado que quiso darle el autor, en tu idioma.",
     launch="Llega al App Store en 2027", note="iPhone · iOS 27",
-    beta_btn="Únete a la beta",
-    beta_note="Pulsa para escribirnos a support@pagelex.app y te avisaremos cuando se abra la beta. Sin formularios ni cuentas: solo un correo.",
+    beta_btn="Prueba la beta gratis", end_h="Pruébala con el libro que estás leyendo ahora",
+    beta_note="El botón abre un correo a support@pagelex.app. Te responderemos con una invitación a TestFlight, la app de Apple para hacer pruebas.",
     beta_body="¡Hola! Quiero unirme a la beta de PageLex.\n\nModelo de mi iPhone:\n",
-    demo_label="Ejemplo: una página de libro con palabras de colores y la ficha de la palabra tocada",
-    page=pp_page("single"), word="single", pos="adjective", gloss="Here: not married, not “only one”.",
+    demo_label="Ejemplo: una página de libro con palabras de colores y la tarjeta de la palabra tocada",
+    page=pp_page("single"), word="single", pos="adjetivo", gloss="Here: not married, not “only one”.",
     tr="soltero", tr_lang="español",
     caption="Todos conocen «single» como «único». Aquí significa «soltero», y PageLex lo entiende.",
+    notif=[("ahora", "12 palabras pendientes, 4 de Alice in Wonderland"), ("ayer", "8 palabras pendientes, 3 de Sherlock Holmes")],
+    score_label="Puntuación de la página", score_sub="Conoces el 96% de esta página",
+    og_alt="Una página de libro en PageLex: palabras nuevas en azul, en aprendizaje en amarillo y dominadas en verde",
     magic_h="Leer, con un poco de magia",
     magic=[
         ("La página se ilumina", "Haz una foto y mira cómo cambia: palabras nuevas, palabras que estás aprendiendo y palabras que ya dominas. Todo lo demás ya es tuyo."),
-        ("El significado que quiso el autor", "Toca una palabra y obtén la traducción que encaja en esta misma frase, no una larga lista de diccionario."),
-        ("Palabras que se quedan contigo", "Cada palabra que tocas vuelve justo en el momento adecuado, con la frase de tu libro, hasta que es tuya de verdad."),
+        ("El significado que quiso darle el autor", "Toca una palabra y mira qué significa en esta misma frase, con la traducción a tu idioma."),
+        ("Palabras que se quedan contigo", "Marca el significado que encaja y la palabra volverá justo en el momento adecuado, con la frase de tu libro, hasta que sea tuya de verdad."),
     ],
     legend=[("new", "Nueva"), ("learning", "Aprendiendo"), ("mastered", "Dominada"), ("", "Conocida: sin color")],
     daily_h="Unos minutos al día",
@@ -172,19 +190,19 @@ T["es"] = dict(
     priv_lead="Muchas apps envían tus fotos a la nube. PageLex no.",
     priv=[
         ("Sin cuenta", "Sin registro ni inicio de sesión. Abre la app y escanea."),
-        ("Sin analítica", "Ni en la app ni en esta web, y sin cookies."),
+        ("Sin analítica en la app", "La app no nos dice qué lees ni qué tocas. Esta web cuenta las visitas, sin cookies."),
         ("Funciona sin conexión", "Lee y repasa donde quieras, incluso en un avión, una vez descargado tu idioma."),
         ("Las fotos se quedan contigo", "Las fotos de las páginas nunca salen de tu iPhone y se borran tras cada escaneo."),
     ],
     faq_h="Preguntas",
     faq=[
-        ("¿En qué iPhone funciona?", "En cualquier iPhone con iOS 27."),
-        ("¿Qué idiomas?", "Lees en inglés. Las traducciones llegan en unos 20 idiomas, entre ellos español, alemán y ucraniano. La app está en inglés."),
+        ("¿En qué iPhone funciona?", "En cualquier iPhone con iOS 27. En un iPhone 15 Pro o posterior con Apple Intelligence, PageLex también explica qué significa la palabra en tu frase; el iPhone y Siri deben estar en el mismo idioma, uno compatible con Apple Intelligence. En los demás iPhone eliges en una lista el significado que encaja."),
+        ("¿Qué idiomas?", "Lees en inglés. Las traducciones llegan en unos 20 idiomas, entre ellos español, alemán y ucraniano. La app está en español, inglés, alemán y ucraniano."),
         ("¿También ebooks?", "PageLex está pensada para libros en papel, pero una captura de pantalla de un ebook también funciona."),
         ("¿Cuánto cuesta?", "PageLex es una suscripción con prueba gratuita. Los precios estarán en el App Store en el lanzamiento."),
-        ("¿Cuándo puedo probarla?", "PageLex llega al App Store en 2027. ¿Quieres probarla antes? Únete a la beta con el botón de arriba de esta página o síguenos en Instagram, YouTube o TikTok para enterarte primero."),
+        ("¿Cuándo puedo probarla?", "PageLex llega al App Store en 2027. ¿Quieres probarla antes? Únete a la beta gratuita con el botón de arriba de esta página o síguenos en Instagram, YouTube o TikTok para enterarte primero."),
     ],
-    support="Soporte", privacy="Privacidad", terms="Términos", follow="Síguenos",
+    support="Soporte", privacy="Privacidad", terms="Condiciones", follow="Síguenos",
 )
 
 T["de"] = dict(
@@ -193,41 +211,44 @@ T["de"] = dict(
     desc="Fotografiere eine Seite eines englischen Buchs und sieh zu, wie die Wörter aufleuchten: die bekannten, die, die du gerade lernst, und die neuen. Tippe ein Wort an für die Bedeutung, die der Autor meinte. iPhone-App, kommt 2027.",
     eyebrow="Für alle, die auf Englisch lesen und die Sprache lernen",
     h1="Lies gedruckte Bücher auf Englisch. Sieh die Wörter aufleuchten.",
-    lead="Fotografiere eine Seite, und PageLex zeigt dir direkt darauf, was du schon kennst, was du gerade lernst und was neu ist. Ein Tippen gibt dir die Bedeutung, die der Autor meinte, in deiner Sprache.",
+    lead="Fotografiere eine Seite, und PageLex zeigt dir direkt darauf, was du schon kennst, was du gerade lernst und was neu ist. Einmal tippen, und du siehst die Bedeutung, die der Autor meinte, in deiner Sprache.",
     launch="Kommt 2027 in den App Store", note="iPhone · iOS 27",
-    beta_btn="An der Beta teilnehmen",
-    beta_note="Tippe, um uns an support@pagelex.app zu schreiben, wir melden uns, sobald die Beta startet. Kein Formular, kein Konto: nur eine E-Mail.",
+    beta_btn="Beta kostenlos testen", end_h="Probier es mit dem Buch, das du gerade liest",
+    beta_note="Der Button öffnet eine E-Mail an support@pagelex.app. Wir antworten mit einer Einladung zu TestFlight, Apples App zum Testen.",
     beta_body="Hallo! Ich möchte an der PageLex-Beta teilnehmen.\n\nMein iPhone-Modell:\n",
     demo_label="Beispiel: eine Buchseite mit farbigen Wörtern und der Karte zum angetippten Wort",
-    page=pp_page("fortune"), word="fortune", pos="noun", gloss="Here: a lot of money, not luck.",
+    page=pp_page("fortune"), word="fortune", pos="Substantiv", gloss="Here: a lot of money, not luck.",
     tr="Vermögen", tr_lang="Deutsch",
     caption="„Fortune“ klingt nach Glück. Hier ist es ein großes Vermögen, und PageLex versteht das.",
+    notif=[("jetzt", "12 Wörter warten, 4 aus Alice in Wonderland"), ("gestern", "8 Wörter warten, 3 aus Sherlock Holmes")],
+    score_label="Seitenwertung", score_sub="Du kennst 96% dieser Seite",
+    og_alt="Eine Buchseite in PageLex: neue Wörter blau, Wörter beim Lernen gelb, gemeisterte grün",
     magic_h="Lesen, mit ein bisschen Magie",
     magic=[
         ("Deine Seite leuchtet auf", "Fotografiere eine Seite und sieh zu, wie sie sich verändert: neue Wörter, Wörter, die du lernst, und Wörter, die du sicher kannst. Alles andere kennst du schon."),
-        ("Die Bedeutung, die der Autor meinte", "Tippe ein Wort an und erhalte die Übersetzung, die genau zu diesem Satz passt, keine lange Wörterbuchliste."),
-        ("Wörter, die bleiben", "Jedes angetippte Wort kommt genau im richtigen Moment zurück, mit dem Satz aus deinem Buch, bis es wirklich dir gehört."),
+        ("Die Bedeutung, die der Autor meinte", "Tippe ein Wort an und sieh, was es genau in diesem Satz bedeutet, mit Übersetzung in deine Sprache."),
+        ("Wörter, die bleiben", "Hake die passende Bedeutung ab, und das Wort kommt genau im richtigen Moment zurück, mit dem Satz aus deinem Buch, bis es wirklich dir gehört."),
     ],
-    legend=[("new", "Neu"), ("learning", "Lernen"), ("mastered", "Sicher"), ("", "Bekannt: ohne Farbe")],
+    legend=[("new", "Neu"), ("learning", "Lernen"), ("mastered", "Gemeistert"), ("", "Bekannt: ohne Farbe")],
     daily_h="Ein paar Minuten am Tag",
-    daily_lead="PageLex erinnert dich, wenn es Zeit ist, damit dir neue Wörter nicht entwischen. Kurze Wiederholungen, immer mit dem Satz, in dem du das Wort getroffen hast.",
+    daily_lead="PageLex erinnert dich, wenn es Zeit ist, damit dir neue Wörter nicht entwischen. Kurze Wiederholungen, immer mit dem Satz, in dem dir das Wort begegnet ist.",
     progress_h="Dein Fortschritt, auf Papier",
     progress_lead="Jede Seite zeigt dir, wie viel du verstanden hast. Seite für Seite leuchten weniger Wörter auf, weil du sie jetzt kennst.",
     priv_h="Alles bleibt auf deinem iPhone",
     priv_lead="Viele Apps schicken deine Fotos in die Cloud. PageLex nicht.",
     priv=[
         ("Kein Konto", "Keine Registrierung, keine Anmeldung. App öffnen und scannen."),
-        ("Keine Analyse", "Weder in der App noch auf dieser Website, und keine Cookies."),
+        ("Keine Nutzungsanalyse in der App", "Die App verrät uns nicht, was du liest oder antippst. Diese Website zählt Besuche, ohne Cookies."),
         ("Funktioniert offline", "Lies und wiederhole überall, sogar im Flugzeug, sobald deine Sprache geladen ist."),
         ("Fotos bleiben bei dir", "Seitenfotos verlassen nie dein iPhone und werden nach jedem Scan gelöscht."),
     ],
     faq_h="Fragen",
     faq=[
-        ("Auf welchen iPhones?", "Auf jedem iPhone mit iOS 27."),
-        ("Welche Sprachen?", "Du liest auf Englisch. Übersetzungen gibt es in etwa 20 Sprachen, darunter Deutsch, Spanisch und Ukrainisch. Die App selbst ist auf Englisch."),
+        ("Auf welchen iPhones?", "Auf jedem iPhone mit iOS 27. Auf einem iPhone 15 Pro oder neuer mit Apple Intelligence erklärt PageLex auch, was das Wort in deinem Satz bedeutet; iPhone und Siri müssen dafür auf dieselbe Sprache eingestellt sein, die Apple Intelligence unterstützt. Auf anderen iPhones wählst du die passende Bedeutung aus einer Liste."),
+        ("Welche Sprachen?", "Du liest auf Englisch. Übersetzungen gibt es in etwa 20 Sprachen, darunter Deutsch, Spanisch und Ukrainisch. Die App selbst gibt es auf Deutsch, Englisch, Spanisch und Ukrainisch."),
         ("Auch E-Books?", "PageLex ist für gedruckte Bücher gemacht, aber ein Screenshot einer E-Book-Seite funktioniert auch."),
         ("Was kostet es?", "PageLex ist ein Abo mit kostenlosem Testzeitraum. Die Preise stehen zum Start im App Store."),
-        ("Wann kann ich es ausprobieren?", "PageLex kommt 2027 in den App Store. Du willst es früher testen? Nimm mit dem Button oben auf dieser Seite an der Beta teil oder folge uns auf Instagram, YouTube oder TikTok, um es als Erste zu erfahren."),
+        ("Wann kann ich es ausprobieren?", "PageLex kommt 2027 in den App Store. Du willst es früher testen? Nimm mit dem Button oben auf dieser Seite an der kostenlosen Beta teil oder folge uns auf Instagram, YouTube oder TikTok, um es zuerst zu erfahren."),
     ],
     support="Support", privacy="Datenschutz", terms="Nutzungsbedingungen", follow="Folgen",
 )
@@ -255,13 +276,24 @@ def page(code):
         for c, v in T.items()
     )
     magic = "\n".join(
-        f'      <li class="tile"><h3>{esc(h)}</h3><p>{esc(p)}</p></li>' for h, p in t["magic"]
+        f'      <li class="tile"><span class="step-num" aria-hidden="true">{n}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></li>'
+        for n, (h, p) in enumerate(t["magic"], 1)
     )
     legend = "\n".join(
         (f'      <li><span class="w {cls}">{esc(lbl)}</span></li>' if cls else f"      <li>{esc(lbl)}</li>")
         for cls, lbl in t["legend"]
     )
     priv = "\n".join(f'      <li class="tile"><h3>{esc(h)}</h3><p>{esc(p)}</p></li>' for h, p in t["priv"])
+    notifs = "\n".join(
+        f'      <div class="notif"><img src="/assets/icon-120.png" alt="" width="38" height="38"><div><div class="top"><strong>PageLex</strong>'
+        f'<span>{esc(when)}</span></div><p>{esc(text)}</p></div></div>'
+        for when, text in t["notif"]
+    )
+    def button(place):
+        """`place` tells the two buttons apart in the visit counts: "" at the top, "-end" at the bottom."""
+        return (f'<a class="btn" href="{esc(beta_href(t))}" data-goatcounter-click="join-beta-{code}{place}" '
+                f'data-goatcounter-title="Beta button ({code}{place})">{esc(t["beta_btn"])}</a>')
+
     faq = "\n".join(f"      <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faq"])
     return f"""<!doctype html>
 <html lang="{code}">
@@ -277,15 +309,23 @@ def page(code):
 <meta property="og:title" content="{esc(t["title"])}">
 <meta property="og:description" content="{esc(t["desc"])}">
 <meta property="og:url" content="{SITE}{path}">
+<meta property="og:locale" content="{OG_LOCALE[code]}">
+<meta property="og:image" content="{SITE}/assets/og-{code}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(t["og_alt"])}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{path}"><img src="/assets/icon.svg" alt="" width="32" height="32">PageLex</a>
+    <a class="brand" href="{path}"><picture><source srcset="/assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/logo.png" alt="PageLex" width="137" height="33"></picture></a>
     <ul class="lang" aria-label="Language">
 {langs}
     </ul>
@@ -300,20 +340,18 @@ def page(code):
       <h1>{esc(t["h1"])}</h1>
       <p class="lead">{esc(t["lead"])}</p>
       <div class="cta">
-        <span class="launch">{esc(t["launch"])}</span>
+        {button("")}
         <span class="note">{esc(t["note"])}</span>
       </div>
-      <div class="beta">
-        <a class="btn" href="{esc(beta_href(t))}">{esc(t["beta_btn"])}</a>
-        <p class="beta-note">{esc(t["beta_note"])}</p>
-      </div>
+      <p class="beta-note">{esc(t["beta_note"])}</p>
+      <p class="launch">{esc(t["launch"])}</p>
     </div>
     <figure class="demo" aria-label="{esc(t["demo_label"])}">
       <div class="paper" lang="en">
         {t["page"]}
       </div>
       <div class="card" aria-hidden="true">
-        <div class="head"><span class="word" lang="en">{esc(t["word"])}</span><span class="pos" lang="en">{esc(t["pos"])}</span></div>
+        <div class="head"><span class="word" lang="en">{esc(t["word"])}</span><span class="pos">{esc(t["pos"])}</span></div>
         <p class="tr">{esc(t["tr"])}<span>{esc(t["tr_lang"])}</span></p>
         <p class="why" lang="en">{esc(t["gloss"])}</p>
       </div>
@@ -340,9 +378,8 @@ def page(code):
       <h2>{esc(t["daily_h"])}</h2>
       <p class="section-lead">{esc(t["daily_lead"])}</p>
     </div>
-    <div aria-hidden="true" lang="en">
-      <div class="notif"><img src="/assets/icon.svg" alt=""><div><div class="top"><strong>PageLex</strong><span>now</span></div><p>12 words waiting, 4 from Alice in Wonderland</p></div></div>
-      <div class="notif"><img src="/assets/icon.svg" alt=""><div><div class="top"><strong>PageLex</strong><span>yesterday</span></div><p>8 words waiting, 3 from Sherlock Holmes</p></div></div>
+    <div aria-hidden="true">
+{notifs}
     </div>
   </div>
 </section>
@@ -353,10 +390,10 @@ def page(code):
       <h2>{esc(t["progress_h"])}</h2>
       <p class="section-lead">{esc(t["progress_lead"])}</p>
     </div>
-    <div class="mock score" aria-hidden="true" lang="en">
-      <p class="label">Page score</p>
+    <div class="mock score" aria-hidden="true">
+      <p class="label">{esc(t["score_label"])}</p>
       <p class="big">96%</p>
-      <p class="sub">You knew 96% of this page</p>
+      <p class="sub">{esc(t["score_sub"])}</p>
       <div class="bar"><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -378,6 +415,14 @@ def page(code):
 {faq}
   </div>
 </section>
+
+<section id="beta" class="end">
+  <div class="wrap">
+    <h2>{esc(t["end_h"])}</h2>
+    <p class="note">{esc(t["note"])} · {esc(t["launch"])}</p>
+    {button("-end")}
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
@@ -396,6 +441,7 @@ def page(code):
     </ul>
   </div>
 </footer>
+<script data-goatcounter="{COUNTER}" async src="/assets/count.js"></script>
 </body>
 </html>
 """

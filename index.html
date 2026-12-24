@@ -16,15 +16,23 @@
 <meta property="og:title" content="PageLex: read paper books in English and watch the words light up">
 <meta property="og:description" content="Snap a page of a paper book in English and watch the words light up: the ones you know, the ones you're learning and the new ones. Tap for the meaning the author meant. iPhone app, coming 2027.">
 <meta property="og:url" content="https://pagelex.app/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://pagelex.app/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A book page in PageLex: new, learning and mastered words in blue, yellow and green">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="32" height="32">PageLex</a>
+    <a class="brand" href="/"><picture><source srcset="/assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="/assets/logo.png" alt="PageLex" width="137" height="33"></picture></a>
     <ul class="lang" aria-label="Language">
       <li><a href="/" lang="en" hreflang="en" title="English" aria-current="page">EN</a></li>
       <li><a href="/uk/" lang="uk" hreflang="uk" title="Українська">UA</a></li>
@@ -42,20 +50,18 @@
       <h1>Read paper books in English. Watch the words light up.</h1>
       <p class="lead">Snap a page, and PageLex shows what you know, what you're learning and what's new, right on the page. One tap gives you the meaning the author meant, in your language.</p>
       <div class="cta">
-        <span class="launch">Coming to the App Store in 2027</span>
+        <a class="btn" href="mailto:support@pagelex.app?subject=PageLex%20beta&amp;body=Hi%21%20I%27d%20like%20to%20join%20the%20PageLex%20beta.%0A%0AMy%20iPhone%20model%3A%0A" data-goatcounter-click="join-beta-en" data-goatcounter-title="Beta button (en)">Join the free beta</a>
         <span class="note">iPhone · iOS 27</span>
       </div>
-      <div class="beta">
-        <a class="btn" href="mailto:support@pagelex.app?subject=PageLex%20beta&amp;body=Hi%21%20I%27d%20like%20to%20join%20the%20PageLex%20beta.%0A%0AMy%20iPhone%20model%3A%0A">Join the beta</a>
-        <p class="beta-note">Tap to email us at support@pagelex.app, and we'll write when the beta opens. No form, no account: just an email.</p>
-      </div>
+      <p class="beta-note">One tap opens an email to support@pagelex.app. We'll reply with an invitation to TestFlight, Apple's app for testing.</p>
+      <p class="launch">Coming to the App Store in 2027</p>
     </div>
     <figure class="demo" aria-label="Example: a book page with colored words and the card for the tapped word">
       <div class="paper" lang="en">
         <p>Alice was <span class="w mastered">beginning</span> to get very tired of sitting by her sister on the <span class="w new tapped">bank</span>, and of having nothing to do: once or twice she had <span class="w new">peeped</span> into the book her sister was reading, but it had no pictures or <span class="w learning">conversations</span> in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”</p><p>So she was <span class="w learning">considering</span> in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a <span class="w new">daisy</span>-chain would be <span class="w mastered">worth</span> the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
       </div>
       <div class="card" aria-hidden="true">
-        <div class="head"><span class="word" lang="en">bank</span><span class="pos" lang="en">noun</span></div>
+        <div class="head"><span class="word" lang="en">bank</span><span class="pos">noun</span></div>
         <p class="tr">orilla<span>Spanish</span></p>
         <p class="why" lang="en">Here: the side of a river, not a place for money.</p>
       </div>
@@ -68,9 +74,9 @@
   <div class="wrap">
     <h2>Reading, with a little magic</h2>
     <ul class="grid three">
-      <li class="tile"><h3>Your page lights up</h3><p>Snap a page and watch it change: new words, words you're learning, words you've mastered. Everything else is already yours.</p></li>
-      <li class="tile"><h3>The meaning the author meant</h3><p>Tap a word and get the translation that fits this very sentence, not a long dictionary list.</p></li>
-      <li class="tile"><h3>Words that stay with you</h3><p>Every word you tap comes back at just the right moment, with the sentence from your book, until it's truly yours.</p></li>
+      <li class="tile"><span class="step-num" aria-hidden="true">1</span><h3>Your page lights up</h3><p>Snap a page and watch it change: new words, words you're learning, words you've mastered. Everything else is already yours.</p></li>
+      <li class="tile"><span class="step-num" aria-hidden="true">2</span><h3>The meaning the author meant</h3><p>Tap a word to see what it means in this very sentence, with a translation into your language.</p></li>
+      <li class="tile"><span class="step-num" aria-hidden="true">3</span><h3>Words that stay with you</h3><p>Check the meaning that fits, and the word comes back at just the right moment, with the sentence from your book, until it's truly yours.</p></li>
     </ul>
     <ul class="legend">
       <li><span class="w new">New</span></li>
@@ -87,9 +93,9 @@
       <h2>A few minutes a day</h2>
       <p class="section-lead">PageLex reminds you when it's time, so new words don't slip away. Short reviews, always with the sentence where you met the word.</p>
     </div>
-    <div aria-hidden="true" lang="en">
-      <div class="notif"><img src="/assets/icon.svg" alt=""><div><div class="top"><strong>PageLex</strong><span>now</span></div><p>12 words waiting, 4 from Alice in Wonderland</p></div></div>
-      <div class="notif"><img src="/assets/icon.svg" alt=""><div><div class="top"><strong>PageLex</strong><span>yesterday</span></div><p>8 words waiting, 3 from Sherlock Holmes</p></div></div>
+    <div aria-hidden="true">
+      <div class="notif"><img src="/assets/icon-120.png" alt="" width="38" height="38"><div><div class="top"><strong>PageLex</strong><span>now</span></div><p>12 words waiting, 4 from Alice in Wonderland</p></div></div>
+      <div class="notif"><img src="/assets/icon-120.png" alt="" width="38" height="38"><div><div class="top"><strong>PageLex</strong><span>yesterday</span></div><p>8 words waiting, 3 from Sherlock Holmes</p></div></div>
     </div>
   </div>
 </section>
@@ -100,10 +106,10 @@
       <h2>Watch your progress, on paper</h2>
       <p class="section-lead">Every page tells you how much of it you understood. Page by page, fewer words light up, because now you know them.</p>
     </div>
-    <div class="mock score" aria-hidden="true" lang="en">
+    <div class="mock score" aria-hidden="true">
       <p class="label">Page score</p>
       <p class="big">96%</p>
-      <p class="sub">You knew 96% of this page</p>
+      <p class="sub">You know 96% of this page</p>
       <div class="bar"><span></span><span></span><span></span></div>
     </div>
   </div>
@@ -115,7 +121,7 @@
     <p class="section-lead">Many apps send your photos to the cloud. PageLex doesn't.</p>
     <ul class="grid four">
       <li class="tile"><h3>No account</h3><p>No sign-up and no sign-in. Open the app and scan.</p></li>
-      <li class="tile"><h3>No analytics</h3><p>Not in the app, not on this website, and no cookies.</p></li>
+      <li class="tile"><h3>No analytics in the app</h3><p>The app doesn't tell us what you read or tap. This website counts visits, without cookies.</p></li>
       <li class="tile"><h3>Works offline</h3><p>Read and review anywhere, even on a plane, once your language is downloaded.</p></li>
       <li class="tile"><h3>Photos stay with you</h3><p>Page photos never leave your iPhone and are deleted after each scan.</p></li>
     </ul>
@@ -125,11 +131,19 @@
 <section id="faq">
   <div class="wrap faq">
     <h2>Questions</h2>
-      <details><summary>Which iPhones?</summary><p>Any iPhone with iOS 27.</p></details>
-      <details><summary>Which languages?</summary><p>You read in English. Translations come in about 20 languages, including Ukrainian, Spanish and German. The app itself is in English.</p></details>
+      <details><summary>Which iPhones?</summary><p>Any iPhone with iOS 27. On an iPhone 15 Pro or newer with Apple Intelligence, PageLex also explains what the word means in your sentence; the iPhone and Siri have to be set to the same language, one that Apple Intelligence supports. On other iPhones you pick the meaning that fits from a list.</p></details>
+      <details><summary>Which languages?</summary><p>You read in English. Translations come in about 20 languages, including Ukrainian, Spanish and German. The app itself is in English, Ukrainian, Spanish and German.</p></details>
       <details><summary>Ebooks too?</summary><p>PageLex is made for paper books, but a screenshot of an ebook page works too.</p></details>
       <details><summary>How much does it cost?</summary><p>PageLex is a subscription with a free trial. Prices will be in the App Store at launch.</p></details>
-      <details><summary>When can I try it?</summary><p>PageLex comes to the App Store in 2027. Want to try it earlier? Join the beta with the button at the top of this page, or follow us on Instagram, YouTube or TikTok to hear first.</p></details>
+      <details><summary>When can I try it?</summary><p>PageLex comes to the App Store in 2027. Want to try it earlier? Join the free beta with the button at the top of this page, or follow us on Instagram, YouTube or TikTok to hear first.</p></details>
+  </div>
+</section>
+
+<section id="beta" class="end">
+  <div class="wrap">
+    <h2>Try it with the book you're reading now</h2>
+    <p class="note">iPhone · iOS 27 · Coming to the App Store in 2027</p>
+    <a class="btn" href="mailto:support@pagelex.app?subject=PageLex%20beta&amp;body=Hi%21%20I%27d%20like%20to%20join%20the%20PageLex%20beta.%0A%0AMy%20iPhone%20model%3A%0A" data-goatcounter-click="join-beta-en-end" data-goatcounter-title="Beta button (en-end)">Join the free beta</a>
   </div>
 </section>
 </main>
@@ -150,5 +164,6 @@
     </ul>
   </div>
 </footer>
+<script data-goatcounter="https://pagelex.goatcounter.com/count" async src="/assets/count.js"></script>
 </body>
 </html>

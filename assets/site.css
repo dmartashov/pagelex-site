@@ -1,4 +1,4 @@
-/* PageLex website. Static, no external requests. */
+/* PageLex website. Static, no outside styles, scripts or fonts. */
 
 :root {
   --bg: #fbfaf7;
@@ -73,14 +73,9 @@ a:hover { text-decoration-thickness: 2px; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--text);
-  font-weight: 700;
-  font-size: 1.2rem;
-  text-decoration: none;
 }
 
-.brand img { width: 32px; height: 32px; }
+.brand img { display: block; width: 137px; height: 33px; }
 
 .lang {
   display: flex;
@@ -154,13 +149,11 @@ h1 {
 }
 
 /* Plain text, not a badge: Apple allows only its own badge, and only once the app can be downloaded. */
-.cta .launch { font-size: 1.05rem; font-weight: 600; }
+.launch { margin: 14px 0 0; font-size: 0.95rem; font-weight: 600; }
 
 .cta .note { color: var(--muted); font-size: 0.95rem; }
 
 /* Beta signup: a mailto link styled as a button. The address stays in the text for people without a mail app. */
-.beta { margin-top: 20px; }
-
 .btn {
   display: inline-block;
   padding: 12px 24px;
@@ -175,7 +168,7 @@ h1 {
 
 .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.beta-note { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; max-width: 34em; }
+.beta-note { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; max-width: 34em; }
 
 @media (prefers-color-scheme: dark) {
   .btn { color: #111214; }
@@ -250,6 +243,8 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+h2 + .grid { margin-top: 24px; }
+
 .section-lead { margin: 0 0 32px; color: var(--muted); max-width: 40em; }
 
 .grid {
@@ -315,6 +310,19 @@ h2 {
 }
 
 .faq details p { margin: 10px 0 0; color: var(--muted); }
+
+/* The last section: one more beta button */
+
+.end { text-align: center; }
+.end .note { margin: 0 0 24px; color: var(--muted); text-wrap: balance; }
+
+@media (max-width: 639px) {
+  .lead { margin-bottom: 22px; font-size: 1.1rem; }
+  .hero .wrap { gap: 32px; }
+  section { padding: 44px 0; }
+  .section-lead { margin-bottom: 0; }
+  .section-lead + .grid { margin-top: 24px; }
+}
 
 /* Plain text pages (support, legal) */
 
@@ -516,6 +524,7 @@ h2 {
 
 .notif + .notif { margin-top: 12px; opacity: 0.7; transform: scale(0.97); }
 .notif img { width: 38px; height: 38px; border-radius: 9px; flex: none; }
+.notif > div { flex: 1; }
 .notif .top { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.8rem; }
 .notif strong { display: block; color: var(--text); font-size: 0.9rem; }
 .notif p { margin: 2px 0 0; }
