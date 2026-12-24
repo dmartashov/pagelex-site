@@ -27,7 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=a8297463">
 </head>
 <body>
 <header class="site-header">
@@ -56,16 +56,13 @@
       <p class="beta-note">Кнопка відкриє лист на support@pagelex.app. У відповідь ми надішлемо запрошення в TestFlight, застосунок Apple для тестування.</p>
       <p class="launch">З'явиться в App Store у 2027 році</p>
     </div>
-    <figure class="demo" aria-label="Приклад: сторінка книжки з кольоровими словами і картка слова, якого торкнулися">
-      <div class="paper" lang="en">
-        <p>Alice was <span class="w mastered">beginning</span> to get very tired of sitting by her sister on the <span class="w new tapped">bank</span>, and of having nothing to do: once or twice she had <span class="w new">peeped</span> into the book her sister was reading, but it had no pictures or <span class="w learning">conversations</span> in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”</p><p>So she was <span class="w learning">considering</span> in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a <span class="w new">daisy</span>-chain would be <span class="w mastered">worth</span> the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</p>
+    <figure class="demo screens">
+      <div class="phone"><img src="/assets/screens/uk-page.webp" alt="Сторінка «Гордості й упередження» в PageLex на iPhone: нові слова сині, ті, що вивчаються, жовті, засвоєні зелені" width="645" height="1398"></div>
+      <div class="meaning">
+        <p lang="en"><span class="w new">fortune</span></p>
+        <img src="/assets/screens/uk-meaning.webp" alt="Розумне значення, іменник: a lot of money to live well. Багато грошей, щоб жити добре" width="760" height="190">
       </div>
-      <div class="card" aria-hidden="true">
-        <div class="head"><span class="word" lang="en">bank</span><span class="pos">іменник</span></div>
-        <p class="tr">берег<span>українська</span></p>
-        <p class="why" lang="en">Here: the side of a river, not a place for money.</p>
-      </div>
-      <figcaption>Усі знають «bank» як банк. Але тут Аліса сидить на березі річки, і PageLex це розуміє.</figcaption>
+      <figcaption>«Fortune» схоже на фортуну. Але тут це великі гроші, і PageLex це розуміє.</figcaption>
     </figure>
   </div>
 </div>
@@ -84,6 +81,19 @@
       <li><span class="w mastered">Засвоєне</span></li>
       <li>Відоме: без кольору</li>
     </ul>
+  </div>
+</section>
+
+<section id="phrases">
+  <div class="wrap feature flip">
+    <div>
+      <h2>Помічає вирази</h2>
+      <p class="section-lead">Іноді слово — лише частина виразу. Last — це «останній», а at last — «нарешті». Торкніться слова, і PageLex підкаже, що перед вами вираз.</p>
+    </div>
+    <div class="meaning phrase">
+      <p lang="en">“…have you heard that Netherfield Park is let <b>at last</b>?”</p>
+      <img src="/assets/screens/uk-phrase.webp" alt="Вираз, прислівник: at last. Перекладено без контексту: Нарешті" width="760" height="292">
+    </div>
   </div>
 </section>
 
@@ -106,12 +116,7 @@
       <h2>Прогрес видно на папері</h2>
       <p class="section-lead">Кожна сторінка покаже, скільки ви з неї зрозуміли. Сторінка за сторінкою кольорових слів меншає, бо тепер ви їх знаєте.</p>
     </div>
-    <div class="mock score" aria-hidden="true">
-      <p class="label">Оцінка сторінки</p>
-      <p class="big">96%</p>
-      <p class="sub">Ви знаєте 96% цієї сторінки</p>
-      <div class="bar"><span></span><span></span><span></span></div>
-    </div>
+    <div class="phone cut"><img src="/assets/screens/uk-score.webp" alt="Оцінка сторінки в PageLex: 96% відомо на цій сторінці, 3 нові слова" width="774" height="900"></div>
   </div>
 </section>
 

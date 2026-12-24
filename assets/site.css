@@ -232,6 +232,49 @@ h1 {
   text-align: center;
 }
 
+/* Real screenshots in a drawn iPhone */
+
+.phone {
+  overflow: hidden;
+  border: 9px solid #17181b;
+  border-radius: 50px;
+  background: #000000;
+  box-shadow: 0 0 0 1.5px #4a4c52, var(--shadow);
+}
+
+.phone img { display: block; width: 100%; height: auto; }
+
+.phone.cut {
+  width: min(390px, 100%);
+  margin: 0 auto;
+  border-bottom: 0;
+  border-radius: 50px 50px 0 0;
+  box-shadow: 0 0 0 1.5px #4a4c52;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent);
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+
+.screens { display: flex; flex-direction: column; align-items: center; }
+.screens .phone { width: min(330px, 84%); }
+
+.meaning {
+  position: relative;
+  width: min(390px, 100%);
+  margin-top: -136px;
+  padding: 14px;
+  border-radius: 28px;
+  background: #232426;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.meaning p { margin: 0 6px 10px; color: #ffffff; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.meaning .w.new { background: rgba(10, 132, 255, 0.35); text-decoration-color: #0a84ff; }
+.meaning img { display: block; width: 100%; height: auto; border-radius: 21px; }
+.meaning.phrase { margin: 0 auto; }
+.phrase p { font-family: var(--serif); font-size: 1.12rem; font-weight: 400; line-height: 1.55; }
+.phrase b { padding: 0 3px; border-radius: 4px; background: rgba(255, 214, 10, 0.28); font-weight: 600; }
+.screens figcaption { margin-top: 22px; max-width: 24em; }
+
 /* Sections */
 
 section { padding: 56px 0; border-top: 1px solid var(--line); }

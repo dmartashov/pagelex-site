@@ -18,12 +18,16 @@ assets/og-<language>.png are the link previews (1200 × 630). Visits are counted
 Copy rule: describe what the reader feels and gets, not how the app works. Don't name
 algorithms, review modes, thresholds, word lists or AI models.
 """
+import hashlib
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(sys.argv[1])
 SITE = "https://pagelex.app"
+# The stylesheet's address changes with its content, so a browser never pairs a new page with an old, cached stylesheet.
+CSS = "/assets/site.css?v=" + hashlib.sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
 COUNTER = "https://pagelex.goatcounter.com/count"
 OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "es": "es_ES", "de": "de_DE"}
 
@@ -103,6 +107,17 @@ T = {
         page=ALICE_PAGE, word="bank", pos="іменник", gloss="Here: the side of a river, not a place for money.",
         tr="берег", tr_lang="українська",
         caption="Усі знають «bank» як банк. Але тут Аліса сидить на березі річки, і PageLex це розуміє.",
+        screens=dict(
+            word="fortune",
+            page="Сторінка «Гордості й упередження» в PageLex на iPhone: нові слова сині, ті, що вивчаються, жовті, засвоєні зелені",
+            meaning="Розумне значення, іменник: a lot of money to live well. Багато грошей, щоб жити добре",
+            score="Оцінка сторінки в PageLex: 96% відомо на цій сторінці, 3 нові слова",
+            caption="«Fortune» схоже на фортуну. Але тут це великі гроші, і PageLex це розуміє.",
+            phrase_h="Помічає вирази",
+            phrase_lead="Іноді слово — лише частина виразу. Last — це «останній», а at last — «нарешті». Торкніться слова, і PageLex підкаже, що перед вами вираз.",
+            phrase_sentence="“…have you heard that Netherfield Park is let <b>at last</b>?”",
+            phrase="Вираз, прислівник: at last. Перекладено без контексту: Нарешті",
+        ),
         notif=[("зараз", "Чекають 12 слів, 4 з них з Alice in Wonderland"), ("вчора", "Чекають 8 слів, 3 з них з Sherlock Holmes")],
         score_label="Оцінка сторінки", score_sub="Ви знаєте 96% цієї сторінки",
         og_alt="Сторінка книжки в PageLex: нові слова сині, ті, що вивчаються, жовті, засвоєні зелені",
@@ -289,6 +304,56 @@ def page(code):
         f'<span>{esc(when)}</span></div><p>{esc(text)}</p></div></div>'
         for when, text in t["notif"]
     )
+    if "screens" in t:
+        # Real screenshots (assets/screens/): the page, the meaning's row on the card, the page score.
+        x = t["screens"]
+        demo = f'''    <figure class="demo screens">
+      <div class="phone"><img src="/assets/screens/{code}-page.webp" alt="{esc(x["page"])}" width="645" height="1398"></div>
+      <div class="meaning">
+        <p lang="en"><span class="w new">{esc(x["word"])}</span></p>
+        <img src="/assets/screens/{code}-meaning.webp" alt="{esc(x["meaning"])}" width="760" height="190">
+      </div>
+      <figcaption>{esc(x["caption"])}</figcaption>
+    </figure>
+'''
+        score = f'''    <div class="phone cut"><img src="/assets/screens/{code}-score.webp" alt="{esc(x["score"])}" width="774" height="900"></div>
+'''
+        phrase = f'''<section id="phrases">
+  <div class="wrap feature flip">
+    <div>
+      <h2>{esc(x["phrase_h"])}</h2>
+      <p class="section-lead">{esc(x["phrase_lead"])}</p>
+    </div>
+    <div class="meaning phrase">
+      <p lang="en">{x["phrase_sentence"]}</p>
+      <img src="/assets/screens/{code}-phrase.webp" alt="{esc(x["phrase"])}" width="760" height="292">
+    </div>
+  </div>
+</section>
+
+'''
+    else:
+        phrase = ""
+        demo = f'''    <figure class="demo" aria-label="{esc(t["demo_label"])}">
+      <div class="paper" lang="en">
+        {t["page"]}
+      </div>
+      <div class="card" aria-hidden="true">
+        <div class="head"><span class="word" lang="en">{esc(t["word"])}</span><span class="pos">{esc(t["pos"])}</span></div>
+        <p class="tr">{esc(t["tr"])}<span>{esc(t["tr_lang"])}</span></p>
+        <p class="why" lang="en">{esc(t["gloss"])}</p>
+      </div>
+      <figcaption>{esc(t["caption"])}</figcaption>
+    </figure>
+'''
+        score = f'''    <div class="mock score" aria-hidden="true">
+      <p class="label">{esc(t["score_label"])}</p>
+      <p class="big">96%</p>
+      <p class="sub">{esc(t["score_sub"])}</p>
+      <div class="bar"><span></span><span></span><span></span></div>
+    </div>
+'''
+
     def button(place):
         """`place` tells the two buttons apart in the visit counts: "" at the top, "-end" at the bottom."""
         return (f'<a class="btn" href="{esc(beta_href(t))}" data-goatcounter-click="join-beta-{code}{place}" '
@@ -320,7 +385,7 @@ def page(code):
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{CSS}">
 </head>
 <body>
 <header class="site-header">
@@ -346,18 +411,7 @@ def page(code):
       <p class="beta-note">{esc(t["beta_note"])}</p>
       <p class="launch">{esc(t["launch"])}</p>
     </div>
-    <figure class="demo" aria-label="{esc(t["demo_label"])}">
-      <div class="paper" lang="en">
-        {t["page"]}
-      </div>
-      <div class="card" aria-hidden="true">
-        <div class="head"><span class="word" lang="en">{esc(t["word"])}</span><span class="pos">{esc(t["pos"])}</span></div>
-        <p class="tr">{esc(t["tr"])}<span>{esc(t["tr_lang"])}</span></p>
-        <p class="why" lang="en">{esc(t["gloss"])}</p>
-      </div>
-      <figcaption>{esc(t["caption"])}</figcaption>
-    </figure>
-  </div>
+{demo}  </div>
 </div>
 
 <section id="magic">
@@ -372,7 +426,7 @@ def page(code):
   </div>
 </section>
 
-<section id="daily">
+{phrase}<section id="daily">
   <div class="wrap feature">
     <div>
       <h2>{esc(t["daily_h"])}</h2>
@@ -390,13 +444,7 @@ def page(code):
       <h2>{esc(t["progress_h"])}</h2>
       <p class="section-lead">{esc(t["progress_lead"])}</p>
     </div>
-    <div class="mock score" aria-hidden="true">
-      <p class="label">{esc(t["score_label"])}</p>
-      <p class="big">96%</p>
-      <p class="sub">{esc(t["score_sub"])}</p>
-      <div class="bar"><span></span><span></span><span></span></div>
-    </div>
-  </div>
+{score}  </div>
 </section>
 
 <section id="privacy">
@@ -452,3 +500,10 @@ for code, v in T.items():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(code), encoding="utf-8")
     print("wrote", out)
+
+# The pages edited by hand get only the stylesheet's new address.
+for name in ("support", "privacy", "terms"):
+    out = ROOT / name / "index.html"
+    text = out.read_text(encoding="utf-8")
+    out.write_text(re.sub(r'href="/assets/site\.css[^"]*"', f'href="{CSS}"', text), encoding="utf-8")
+    print("stylesheet address in", out)
