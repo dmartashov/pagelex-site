@@ -8,7 +8,7 @@ The website of PageLex at https://pagelex.app, served by GitHub Pages from `main
   Edit the texts in that script, then run `python3 tools/build_home.py .` from the repository root. Don't edit the four HTML files by hand. Run it after a change to `assets/site.css` too: it writes the stylesheet's new address (`site.css?v=…`) into every page, so browsers don't use an old copy.
 - `support/index.html`: the App Store Support URL.
 - `privacy/index.html`, `terms/index.html`: the privacy policy and the terms of use (English only; edited directly, like `support/`). Their URLs are in the app's paywall and in App Store Connect: don't move them.
-- `assets/`: the stylesheet, the logo (light and dark), the icon, the link previews (`og-<language>.png`, 1200 × 630) and `count.js`. `favicon.ico` and `icon-96.png` show only "Lex": the whole word can't be read that small.
+- `assets/`: the stylesheet, the logo (light and dark), the icon, the link previews (`og-<language>.png`, 1200 × 630) and `count.js`. `favicon.ico` and `icon-96.png` show only "PL" (the L blue): the whole word can't be read that small. After a change to them raise `?v=2` in `tools/build_home.py` and the three hand-edited pages, or browsers keep the old one.
 - `assets/screens/`: real screenshots of the app (`<language>-page`, `-meaning`, `-phrase`, `-score`), with only the clock changed to 9:41. A language with `screens` in `tools/build_home.py` shows them; the others keep the drawn page and score.
 - `CNAME`: the custom domain. Don't delete it.
 - `_config.yml`: GitHub Pages builds the site with Jekyll; this file keeps `CLAUDE.md`, `README.md` and `tools/` out of the published site (they stay in the repository).
