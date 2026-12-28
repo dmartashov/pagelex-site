@@ -9,11 +9,11 @@ The website of PageLex at https://pagelex.app, served by GitHub Pages from `main
 - `support/index.html`: the App Store Support URL.
 - `privacy/index.html`, `terms/index.html`: the privacy policy and the terms of use (English only; edited directly, like `support/`). Their URLs are in the app's paywall and in App Store Connect: don't move them.
 - `assets/`: the stylesheet, the logo (light and dark), the icon, the link previews (`og-<language>.png`, 1200 × 630) and `count.js`. `favicon.ico` and `icon-96.png` show only "PL" (the L blue): the whole word can't be read that small. After a change to them raise `?v=2` in `tools/build_home.py` and the three hand-edited pages, or browsers keep the old one.
-- `assets/screens/`: real screenshots of the app (`<language>-page`, `-meaning`, `-phrase`, `-score`), with only the clock changed to 9:41. A language with `screens` in `tools/build_home.py` shows them; the others keep the drawn page and score.
+- `assets/screens/`: real screenshots of the app (`<language>-page`, `-meaning`, `-phrase`, `-score`), with only the clock changed to 9:41 and the battery to 84. A language with `screens` in `tools/build_home.py` shows them (all four do); a language without it gets the drawn page and score.
 - `CNAME`: the custom domain. Don't delete it.
 - `_config.yml`: GitHub Pages builds the site with Jekyll; this file keeps `CLAUDE.md`, `README.md` and `tools/` out of the published site (they stay in the repository).
 
-The book pages in the demos are public domain: Lewis Carroll, "Alice's Adventures in Wonderland" (1865) for English and Ukrainian; Jane Austen, "Pride and Prejudice" (1813) for Spanish and German.
+The book pages in the demos are public domain: Lewis Carroll, "Alice's Adventures in Wonderland" (1865) and Jane Austen, "Pride and Prejudice" (1813). The screenshots show "Pride and Prejudice"; the phrase is "at last" from it in English and "of course" from "Alice" (chapter 9) in the other languages.
 
 ## Status (23 Dec 2026)
 
