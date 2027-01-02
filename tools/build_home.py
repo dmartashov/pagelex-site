@@ -22,13 +22,14 @@ import hashlib
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 ROOT = Path(sys.argv[1])
 SITE = "https://pagelex.app"
 # The stylesheet's address changes with its content, so a browser never pairs a new page with an old, cached stylesheet.
 CSS = "/assets/site.css?v=" + hashlib.sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
 COUNTER = "https://pagelex.goatcounter.com/count"
+# No country in the address: Apple opens the visitor's own App Store.
+STORE = "https://apps.apple.com/app/id6822944251"
 OG_LOCALE = {"en": "en_US", "uk": "uk_UA", "es": "es_ES", "de": "de_DE"}
 
 # Public domain: Lewis Carroll, "Alice's Adventures in Wonderland" (1865), chapter 1.
@@ -48,14 +49,13 @@ T = {
     "en": dict(
         path="/", name="English", short="EN",
         title="PageLex: read paper books in English and watch the words light up",
-        desc="Snap a page of a paper book in English and watch the words light up: the ones you know, the ones you're learning and the new ones. Tap for the meaning the author meant. iPhone app, coming 2027.",
+        desc="Snap a page of a paper book in English and watch the words light up: the ones you know, the ones you're learning and the new ones. Tap for the meaning the author meant. An iPhone app, now on the App Store.",
         eyebrow="For readers learning English",
         h1="Read paper books in English. Watch the words light up.",
         lead="Snap a page, and PageLex shows what you know, what you're learning and what's new, right on the page. One tap gives you the meaning the author meant, in your language.",
-        launch="Coming to the App Store in 2027", note="iPhone · iOS 27",
-        beta_btn="Join the free beta", end_h="Try it with the book you're reading now",
-        beta_note="One tap opens an email to support@pagelex.app. We'll reply with an invitation to TestFlight, Apple's app for testing.",
-        beta_body="Hi! I'd like to join the PageLex beta.\n\nMy iPhone model:\n",
+        note="iPhone · iOS 27", store_btn="Get PageLex on the App Store",
+        end_h="Try it with the book you're reading now",
+        store_note="",
         demo_label="Example: a book page with colored words and the card for the tapped word",
         page=ALICE_PAGE, word="bank", pos="noun", gloss="Here: the side of a river, not a place for money.",
         tr="orilla", tr_lang="Spanish",
@@ -98,22 +98,21 @@ T = {
             ("Which iPhones?", "Any iPhone with iOS 27. On an iPhone 15 Pro or newer with Apple Intelligence, PageLex also explains what the word means in your sentence; the iPhone and Siri have to be set to the same language, one that Apple Intelligence supports. On other iPhones you pick the meaning that fits from a list."),
             ("Which languages?", "You read in English. Translations come in about 20 languages, including Ukrainian, Spanish and German. The app itself is in English, Ukrainian, Spanish and German."),
             ("Ebooks too?", "PageLex is made for paper books, but a screenshot of an ebook page works too."),
-            ("How much does it cost?", "PageLex is a subscription with a free trial. Prices will be in the App Store at launch."),
-            ("When can I try it?", "PageLex comes to the App Store in 2027. Want to try it earlier? Join the free beta with the button at the top of this page, or follow us on Instagram, YouTube or TikTok to hear first."),
+            ("How much does it cost?", "PageLex is a subscription, and the yearly plan starts with a free trial. The App Store shows the price for your country."),
+            ("Where can I get it?", "In the App Store, for iPhones with iOS 27. It isn't available in the European Union yet."),
         ],
         support="Support", privacy="Privacy", terms="Terms", follow="Follow",
     ),
     "uk": dict(
         path="/uk/", name="Українська", short="UA",
         title="PageLex: читайте паперові книжки англійською, і слова засвітяться",
-        desc="Сфотографуйте сторінку паперової книжки англійською, і слова засвітяться: ті, що ви знаєте, ті, що вчите, і нові. Торкніться слова, щоб отримати значення, яке мав на увазі автор. Застосунок для iPhone, з'явиться у 2027 році.",
+        desc="Сфотографуйте сторінку паперової книжки англійською, і слова засвітяться: ті, що ви знаєте, ті, що вчите, і нові. Торкніться слова, щоб отримати значення, яке мав на увазі автор. Застосунок для iPhone, уже в App Store.",
         eyebrow="Для тих, хто читає англійською й вивчає мову",
         h1="Читайте паперові книжки англійською. Слова засвітяться самі.",
         lead="Сфотографуйте сторінку, і PageLex покаже прямо на ній, що ви вже знаєте, що вчите і що бачите вперше. Один дотик дає значення, яке мав на увазі автор, вашою мовою.",
-        launch="З'явиться в App Store у 2027 році", note="iPhone · iOS 27",
-        beta_btn="Спробувати бету безкоштовно", end_h="Спробуйте з книжкою, яку читаєте зараз",
-        beta_note="Кнопка відкриє лист на support@pagelex.app. У відповідь ми надішлемо запрошення в TestFlight, застосунок Apple для тестування.",
-        beta_body="Привіт! Хочу долучитися до бета-тесту PageLex.\n\nМодель мого iPhone:\n",
+        note="iPhone · iOS 27", store_btn="Завантажити в App Store",
+        end_h="Спробуйте з книжкою, яку читаєте зараз",
+        store_note="У Європейському Союзі PageLex поки що недоступний.",
         demo_label="Приклад: сторінка книжки з кольоровими словами і картка слова, якого торкнулися",
         page=ALICE_PAGE, word="bank", pos="іменник", gloss="Here: the side of a river, not a place for money.",
         tr="берег", tr_lang="українська",
@@ -156,8 +155,8 @@ T = {
             ("На яких iPhone працює?", "На будь-якому iPhone з iOS 27. На iPhone 15 Pro і новіших з Apple Intelligence PageLex ще й пояснює, що слово означає у вашому реченні. Apple Intelligence поки не підтримує українську, тому для пояснень мовою iPhone і Siri має бути, наприклад, англійська; сам PageLex при цьому може бути українською. На інших iPhone ви вибираєте значення, яке підходить, зі списку."),
             ("Які мови?", "Ви читаєте англійською. Переклад є приблизно 20 мовами, серед них українська, іспанська й німецька. Сам застосунок має чотири мови: українську, англійську, іспанську й німецьку."),
             ("А електронні книжки?", "PageLex створений для паперових книжок, але скриншот сторінки електронної книжки теж підійде."),
-            ("Скільки коштує?", "PageLex працює за підпискою з безкоштовним пробним періодом. Ціни будуть в App Store на старті."),
-            ("Коли можна спробувати?", "PageLex з'явиться в App Store у 2027 році. Хочете спробувати раніше? Долучайтеся до безкоштовного бета-тесту кнопкою вгорі сторінки або стежте за нами в Instagram, YouTube чи TikTok, щоб дізнатися першими."),
+            ("Скільки коштує?", "PageLex працює за підпискою, а річний план починається з безкоштовного пробного періоду. Ціну для вашої країни показує App Store."),
+            ("Де завантажити?", "В App Store, для iPhone з iOS 27. У Європейському Союзі застосунок поки що недоступний."),
         ],
         support="Підтримка", privacy="Конфіденційність", terms="Умови", follow="Ми в мережі",
     ),
@@ -186,14 +185,13 @@ def pp_page(tapped):
 T["es"] = dict(
     path="/es/", name="Español", short="ES",
     title="PageLex: lee libros en papel en inglés y mira cómo se iluminan las palabras",
-    desc="Haz una foto de una página de un libro en inglés y mira cómo se iluminan las palabras: las que conoces, las que estás aprendiendo y las nuevas. Toca una para ver el significado que quiso darle el autor. App para iPhone, llega en 2027.",
+    desc="Haz una foto de una página de un libro en inglés y mira cómo se iluminan las palabras: las que conoces, las que estás aprendiendo y las nuevas. Toca una para ver el significado que quiso darle el autor. App para iPhone, ya en el App Store.",
     eyebrow="Para quien lee en inglés y aprende el idioma",
     h1="Lee libros en papel en inglés. Mira cómo se iluminan las palabras.",
     lead="Haz una foto de la página y PageLex te muestra, sobre la misma página, lo que ya sabes, lo que estás aprendiendo y lo nuevo. Un toque te da el significado que quiso darle el autor, en tu idioma.",
-    launch="Llega al App Store en 2027", note="iPhone · iOS 27",
-    beta_btn="Prueba la beta gratis", end_h="Pruébala con el libro que estás leyendo ahora",
-    beta_note="El botón abre un correo a support@pagelex.app. Te responderemos con una invitación a TestFlight, la app de Apple para hacer pruebas.",
-    beta_body="¡Hola! Quiero unirme a la beta de PageLex.\n\nModelo de mi iPhone:\n",
+    note="iPhone · iOS 27", store_btn="Consíguela en el App Store",
+    end_h="Pruébala con el libro que estás leyendo ahora",
+    store_note="PageLex todavía no está disponible en la Unión Europea.",
     demo_label="Ejemplo: una página de libro con palabras de colores y la tarjeta de la palabra tocada",
     page=pp_page("single"), word="single", pos="adjetivo", gloss="Here: not married, not “only one”.",
     tr="soltero", tr_lang="español",
@@ -236,8 +234,8 @@ T["es"] = dict(
         ("¿En qué iPhone funciona?", "En cualquier iPhone con iOS 27. En un iPhone 15 Pro o posterior con Apple Intelligence, PageLex también explica qué significa la palabra en tu frase; el iPhone y Siri deben estar en el mismo idioma, uno compatible con Apple Intelligence. En los demás iPhone eliges en una lista el significado que encaja."),
         ("¿Qué idiomas?", "Lees en inglés. Las traducciones llegan en unos 20 idiomas, entre ellos español, alemán y ucraniano. La app está en español, inglés, alemán y ucraniano."),
         ("¿También ebooks?", "PageLex está pensada para libros en papel, pero una captura de pantalla de un ebook también funciona."),
-        ("¿Cuánto cuesta?", "PageLex es una suscripción con prueba gratuita. Los precios estarán en el App Store en el lanzamiento."),
-        ("¿Cuándo puedo probarla?", "PageLex llega al App Store en 2027. ¿Quieres probarla antes? Únete a la beta gratuita con el botón de arriba de esta página o síguenos en Instagram, YouTube o TikTok para enterarte primero."),
+        ("¿Cuánto cuesta?", "PageLex es una suscripción y el plan anual empieza con una prueba gratuita. El App Store muestra el precio de tu país."),
+        ("¿Dónde la consigo?", "En el App Store, para iPhone con iOS 27. Todavía no está disponible en la Unión Europea."),
     ],
     support="Soporte", privacy="Privacidad", terms="Condiciones", follow="Síguenos",
 )
@@ -245,14 +243,13 @@ T["es"] = dict(
 T["de"] = dict(
     path="/de/", name="Deutsch", short="DE",
     title="PageLex: lies gedruckte Bücher auf Englisch und sieh die Wörter aufleuchten",
-    desc="Fotografiere eine Seite eines englischen Buchs und sieh zu, wie die Wörter aufleuchten: die bekannten, die, die du gerade lernst, und die neuen. Tippe ein Wort an für die Bedeutung, die der Autor meinte. iPhone-App, kommt 2027.",
+    desc="Fotografiere eine Seite eines englischen Buchs und sieh zu, wie die Wörter aufleuchten: die bekannten, die, die du gerade lernst, und die neuen. Tippe ein Wort an für die Bedeutung, die der Autor meinte. iPhone-App, jetzt im App Store.",
     eyebrow="Für alle, die auf Englisch lesen und die Sprache lernen",
     h1="Lies gedruckte Bücher auf Englisch. Sieh die Wörter aufleuchten.",
     lead="Fotografiere eine Seite, und PageLex zeigt dir direkt darauf, was du schon kennst, was du gerade lernst und was neu ist. Einmal tippen, und du siehst die Bedeutung, die der Autor meinte, in deiner Sprache.",
-    launch="Kommt 2027 in den App Store", note="iPhone · iOS 27",
-    beta_btn="Beta kostenlos testen", end_h="Probier es mit dem Buch, das du gerade liest",
-    beta_note="Der Button öffnet eine E-Mail an support@pagelex.app. Wir antworten mit einer Einladung zu TestFlight, Apples App zum Testen.",
-    beta_body="Hallo! Ich möchte an der PageLex-Beta teilnehmen.\n\nMein iPhone-Modell:\n",
+    note="iPhone · iOS 27", store_btn="PageLex im App Store laden",
+    end_h="Probier es mit dem Buch, das du gerade liest",
+    store_note="In der Europäischen Union ist PageLex noch nicht verfügbar.",
     demo_label="Beispiel: eine Buchseite mit farbigen Wörtern und der Karte zum angetippten Wort",
     page=pp_page("fortune"), word="fortune", pos="Substantiv", gloss="Here: a lot of money, not luck.",
     tr="Vermögen", tr_lang="Deutsch",
@@ -295,8 +292,8 @@ T["de"] = dict(
         ("Auf welchen iPhones?", "Auf jedem iPhone mit iOS 27. Auf einem iPhone 15 Pro oder neuer mit Apple Intelligence erklärt PageLex auch, was das Wort in deinem Satz bedeutet; iPhone und Siri müssen dafür auf dieselbe Sprache eingestellt sein, die Apple Intelligence unterstützt. Auf anderen iPhones wählst du die passende Bedeutung aus einer Liste."),
         ("Welche Sprachen?", "Du liest auf Englisch. Übersetzungen gibt es in etwa 20 Sprachen, darunter Deutsch, Spanisch und Ukrainisch. Die App selbst gibt es auf Deutsch, Englisch, Spanisch und Ukrainisch."),
         ("Auch E-Books?", "PageLex ist für gedruckte Bücher gemacht, aber ein Screenshot einer E-Book-Seite funktioniert auch."),
-        ("Was kostet es?", "PageLex ist ein Abo mit kostenlosem Testzeitraum. Die Preise stehen zum Start im App Store."),
-        ("Wann kann ich es ausprobieren?", "PageLex kommt 2027 in den App Store. Du willst es früher testen? Nimm mit dem Button oben auf dieser Seite an der kostenlosen Beta teil oder folge uns auf Instagram, YouTube oder TikTok, um es zuerst zu erfahren."),
+        ("Was kostet es?", "PageLex ist ein Abo, und das Jahresabo beginnt mit einem kostenlosen Testzeitraum. Der App Store zeigt den Preis für dein Land."),
+        ("Wo bekomme ich es?", "Im App Store, für iPhones mit iOS 27. In der Europäischen Union ist PageLex noch nicht verfügbar."),
     ],
     support="Support", privacy="Datenschutz", terms="Nutzungsbedingungen", follow="Folgen",
 )
@@ -304,11 +301,6 @@ T["de"] = dict(
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-
-def beta_href(t):
-    """The beta signup is a mailto link: subject "PageLex beta", a short pre-filled body in the page's language."""
-    return "mailto:support@pagelex.app?subject=" + quote("PageLex beta") + "&body=" + quote(t["beta_body"])
 
 
 def page(code):
@@ -389,9 +381,10 @@ def page(code):
 
     def button(place):
         """`place` tells the two buttons apart in the visit counts: "" at the top, "-end" at the bottom."""
-        return (f'<a class="btn" href="{esc(beta_href(t))}" data-goatcounter-click="join-beta-{code}{place}" '
-                f'data-goatcounter-title="Beta button ({code}{place})">{esc(t["beta_btn"])}</a>')
+        return (f'<a class="btn" href="{STORE}" data-goatcounter-click="app-store-{code}{place}" '
+                f'data-goatcounter-title="App Store button ({code}{place})">{esc(t["store_btn"])}</a>')
 
+    store_note = f'      <p class="store-note">{esc(t["store_note"])}</p>\n' if t["store_note"] else ""
     faq = "\n".join(f"      <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in t["faq"])
     return f"""<!doctype html>
 <html lang="{code}">
@@ -441,9 +434,7 @@ def page(code):
         {button("")}
         <span class="note">{esc(t["note"])}</span>
       </div>
-      <p class="beta-note">{esc(t["beta_note"])}</p>
-      <p class="launch">{esc(t["launch"])}</p>
-    </div>
+{store_note}    </div>
 {demo}  </div>
 </div>
 
@@ -497,10 +488,10 @@ def page(code):
   </div>
 </section>
 
-<section id="beta" class="end">
+<section id="get" class="end">
   <div class="wrap">
     <h2>{esc(t["end_h"])}</h2>
-    <p class="note">{esc(t["note"])} · {esc(t["launch"])}</p>
+    <p class="note">{esc(t["note"])}</p>
     {button("-end")}
   </div>
 </section>
